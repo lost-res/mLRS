@@ -13,6 +13,7 @@
 // #define SX2_USE_REGULATOR_MODE_DCDC
 // #define SX_USE_RFSW_CTRL
 // #define SX_USE_LP_PA  
+// #define SX_USE_TCXO_VOLTAGE
 //*******************************************************
 #ifndef LR11XX_DRIVER_H
 #define LR11XX_DRIVER_H
@@ -241,6 +242,11 @@ class Lr11xxDriverCommon : public Lr11xxDriverBase
         uint8_t RfswCtrl[8] = SX_USE_RFSW_CTRL;
         SetDioAsRfSwitch(RfswCtrl[0], RfswCtrl[1], RfswCtrl[2], RfswCtrl[3], 
                          RfswCtrl[4], RfswCtrl[5], RfswCtrl[6], RfswCtrl[7]);
+#endif
+        
+#ifdef SX_USE_TCXO_VOLTAGE
+        SetTcxoMode(LR11XX_TCXO_OUTPUT_1_6, 64000); // 2 ms // functions correctly only when chip is in Standby RC mode
+        ClearErrors(); // XOSC_START_ERR might be raised if e.g. incorrect voltage is chosen, so better clear it
 #endif
         SetDioIrqParams(LR11XX_IRQ_TX_DONE | LR11XX_IRQ_RX_DONE | LR11XX_IRQ_TIMEOUT, 0); // DIO1 only
 
